@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f7fb;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e8e8e8;
+}
+
+.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: 0.6rem;
+}
+
+ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fafafa;
+  padding: 0.6rem;
+  border-radius: 8px;
+}
+
+.task-content {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.task-content small {
+  color: #555;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-edit-wrap {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.task-edit-wrap input {
+  width: 100%;
+}
+
+.helper-text {
+  margin: 0;
+  color: #555;
+}
+
+.message {
+  font-weight: 600;
+}
