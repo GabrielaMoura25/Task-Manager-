@@ -1,0 +1,14 @@
+{
+  "name": "medcof-hexagonal-challenge",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace @medcof/backend",
+    "dev:frontend": "npm run dev --workspace @medcof/frontend",
+    "build": "npm run build --workspace @medcof/backend && npm run build --workspace @medcof/frontend",
+    "test": "npm run test --workspace @medcof/backend"
+  }
+}

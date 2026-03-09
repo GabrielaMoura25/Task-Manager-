@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: medcof-mysql
+    restart: unless-stopped
+    env_file:
+      - ./apps/backend/.env
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3310:3306"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./apps/backend
+    container_name: medcof-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - ./apps/backend/.env
+    command:
+      - sh
+      - -c
+      - |
+        export DATABASE_URL="mysql://$$MYSQL_USER:$$MYSQL_ROOT_PASSWORD@mysql:3306/$$MYSQL_DATABASE"
+        npm run prisma:migrate:deploy || npm run prisma:push
+        npm run start
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql_data:
