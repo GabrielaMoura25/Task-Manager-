@@ -9,6 +9,7 @@ Aplicação fullstack de gerenciamento de tarefas construída para demonstrar ar
 - [Stack](#stack)
 - [Arquitetura (Hexagonal)](#arquitetura-hexagonal)
 - [Estrutura de pastas](#estrutura-de-pastas)
+- [Como clonar o projeto](#como-clonar-o-projeto)
 - [Pré-requisitos](#pré-requisitos)
 - [Setup rápido (Docker)](#setup-rápido-docker)
 - [Setup local (Node + MySQL)](#setup-local-node--mysql)
@@ -106,6 +107,22 @@ apps/
   frontend/
     src/
 docker-compose.yml
+```
+
+## Como clonar o projeto
+
+### Opção 1: HTTPS
+
+```bash
+git clone https://github.com/GabrielaMoura25/Task-Manager-.git
+cd Task-Manager-
+```
+
+### Opção 2: SSH
+
+```bash
+git clone git@github.com:GabrielaMoura25/Task-Manager-.git
+cd Task-Manager-
 ```
 
 ## Pré-requisitos
